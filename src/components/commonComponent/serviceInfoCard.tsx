@@ -1,53 +1,80 @@
-import React from 'react'
-import Image from 'next/image'
-import styles from "./commonComponent.module.scss"
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { motion } from "motion/react";
+import styles from "./commonComponent.module.scss";
+import { ArrowUpRightIcon, ServiceGlyph } from "./icons";
+import SpotlightCard from "../motion/SpotlightCard";
+import { EASE_SIGNATURE } from "../motion/MotionPrimitives";
 
 interface IServiceInfoCardProps {
-    index: number;
-    title: string;
-    description: string;
-    color: string;
+  index: number;
+  title: string;
+  description: string;
+  color: string;
+  tag?: string;
+  href?: string;
 }
 
-const ServiceInfoCard = (props: IServiceInfoCardProps) => {
+const ServiceInfoCard = ({
+  title,
+  description,
+  color,
+  index,
+  tag,
+  href = "/services",
+}: IServiceInfoCardProps) => {
+  const num = String(index + 1).padStart(2, "0");
 
-    const {
-        title,
-        description,
-        color,
-        index
-    } = props;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.62, delay: index * 0.06, ease: EASE_SIGNATURE }}
+      whileHover={{ y: -6 }}
+      style={{ height: "100%" }}
+    >
+      <SpotlightCard
+        className={styles.serviceCard}
+        spotlightColor="rgba(139, 188, 58, 0.18)"
+        tiltStrength={4}
+        style={{ height: "100%" }}
+      >
+        <div
+          className={styles.serviceCardGlow}
+          style={{
+            background: `radial-gradient(circle at top right, ${color}88 0%, ${color}00 70%)`,
+          }}
+          aria-hidden="true"
+        />
 
-    return (
-        <div 
-            className={styles.sectionCardInnerInfo}
-            style={{
-                background: `linear-gradient(99deg, ${color + "4d"} 10%, ${color + "00"} 100%)`,
-            }}
-            key={index}
-        >
-            <div 
-                className={styles.sectionCardEllipse}
-                style={{
-                    background: `linear-gradient(140deg, ${color + "4d"} 31%, ${color + "00"} 100%)`,
-                }}
-                ></div>
-            <div className={styles.sectionCardImage}>
-                <Image
-                    className={styles.titleObjImage}
-                    src="/assets/images/service-card-image.svg"
-                    alt="service-card-image"
-                    width={241}
-                    height={152}
-                    />
-            </div>
-            <p className={styles.sectionCardCount}>{index + 1}.</p>
-            <div className={styles.sectionCardContent}>
-                <p className={styles.title}>{title}</p>
-                <p className={styles.description}>{description}</p>
-            </div>
+        <div className={styles.serviceCardTop}>
+          <motion.div
+            whileHover={{ rotate: -8, scale: 1.08 }}
+            transition={{ type: "spring", stiffness: 360, damping: 18 }}
+            className={styles.serviceIconBadge}
+            style={{ backgroundColor: `${color}66` }}
+          >
+            <ServiceGlyph index={index} size={22} />
+          </motion.div>
+          <span className={styles.serviceIndex}>{num}</span>
         </div>
-    )
-}
 
-export default ServiceInfoCard
+        <div className={styles.serviceCardBody}>
+          {tag && <span className={styles.serviceTag}>{tag}</span>}
+          <h3 className={styles.serviceTitle}>{title}</h3>
+          <p className={styles.serviceDesc}>{description}</p>
+        </div>
+
+        <Link href={href} className={styles.serviceFooterLink}>
+          <span>Learn more</span>
+          <ArrowUpRightIcon size={15} className={styles.serviceArrow} />
+        </Link>
+      </SpotlightCard>
+    </motion.div>
+  );
+};
+
+export default ServiceInfoCard;

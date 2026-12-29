@@ -1,112 +1,76 @@
-import React from 'react'
-import HeroSection from '../HeroSection'
-import Footer from '../footer/footer'
-import SectionLayout from '../commonComponent/sectionLayout'
-import styles from './aboutUs.module.scss'
-import GlobalPresenceCard from '../commonComponent/globalPresenceCard'
-import Image from 'next/image'
-import { processCardItem, valuesCardList } from '../helper/utils'
-import ProcessCard from '../commonComponent/processCard'
-import AboutUsValues from './aboutUsValues'
-import SquadProfileComponent from './squadProfileComponent'
+import React from "react";
+import Image from "next/image";
+import HeroSection from "../HeroSection";
+import Footer from "../footer/footer";
+import SectionLayout from "../commonComponent/sectionLayout";
+import styles from "./aboutUs.module.scss";
+import GlobalPresenceCard from "../commonComponent/globalPresenceCard";
+import { valuesCardList } from "../helper/utils";
+import ProcessCard from "../commonComponent/processCard";
+import AboutUsValues from "./aboutUsValues";
 
 const AboutUs = () => {
   return (
-    <>
-      <HeroSection 
-        title={"Zenovise Story"}
-        subTitle={`Zenovise Innovative Solutions Pvt. Ltd. “begins its journey” with the aspiration to achieve one of the top and finest software development companies around the globe. We develop unique and advanced mobile apps for all leading companies, brands, startups, and enterprises.<br/><br/>We are inclined to the culture of getting things done systematically at our workplace. We follow zero tolerance. We are committed to navigating with creativity in creating high-end web development solutions. We solve every usage problem of our clients and their customers. Our passion for developing solutions helps to achieve our goals year after year.`}
+    <main>
+      <HeroSection
+        title="The Zenovise Story"
+        subTitle={`Zenovise Innovative Solutions Pvt. Ltd. began with a clear aspiration: to build one of the most dependable, craft-driven software development teams around the globe. We engineer distinctive web and mobile products for startups, growing brands, and enterprises.<br/>Our culture centers on systematic execution, creative problem solving, and zero compromise on quality. Every project is an opportunity to build lasting digital value for our clients and their customers.`}
         hideInfoCard
       />
       <SectionLayout
-        title='Our Vision, Mission & Core Values'
-        subTitle='Our entire staff is passionately devoted to the underlying ideals.'
-        titleBgWidth={300}
-        titleBgPosition={{
-          left: "32%",
-          top: "58%",
-          transform: "translateY(-42%)"
-        }}
-        mainContent={
-          <AboutUsValues />
-        }
+        eyebrow="What Drives Us"
+        title="Our Vision, Mission & Core Values"
+        subTitle="Our entire team is passionately devoted to the principles that shape every product we ship."
+        backgroundColor="#FFFFFF"
+        mainContent={<AboutUsValues />}
       />
       <SectionLayout
-        title='We believe our values'
-        subTitle='We believe in each of our values and are inclined to fulfill those in any extreme situation. Our team is always prepared to make it possible to reach excellence in what they do.'
-        buttonText='Explore More'
-        backgroundColor='#F0F3F7'
-        titleBgWidth={222}
-        titleBgPosition={{
-          right: "10px",
-          top: "60%",
-          transform: "translateY(-40%)"
-        }}
+        eyebrow="Our Principles"
+        title="We Believe in Our Values"
+        subTitle="We stand behind our values in every sprint and client partnership — striving for excellence without shortcuts."
+        buttonText="Explore Our Work"
+        buttonHref="/portfolio"
+        backgroundColor="#F0F3F7"
         mainContent={
-          <div className={styles.processCardWrapper}>
+          <div className={styles.valuesGrid}>
             {valuesCardList.map((item, index) => (
               <ProcessCard
+                key={item.title}
                 index={index}
                 title={item.title}
-                circlePosition={item.circlePosition}
-                borderPosition={item.border}
+                description={item.description}
               />
             ))}
           </div>
         }
       />
-      {/* <SectionLayout
-        title='A Squad of Talented Professionals'
-        subTitle='Highly talented professionals and engineers together help to succeed in our dream. Their technical knowledge and creative skills are recommendable.'
-        titleBgWidth={300}
-        titleBgPosition={{
-          left: "32%",
-          top: "58%",
-          transform: "translateY(-42%)"
-        }}
-        mainContent={
-          <SquadProfileComponent />
-        }
-      /> */}
       <SectionLayout
-        title='Global Presence'
-        subTitle='With software development centre in India, we are proud to build long term relationships with clients, helping them attain their business goals.'
-        className={styles.globalPresenceSection}
-        backgroundColor='#F0F3F7'
-        titleBgWidth={222}
-        titleBgPosition={{
-          left: "-10px",
-          top: "60%",
-          transform: "translateY(-40%)"
-        }}
-        mainContent={
-          <GlobalPresenceCard />
-        }
+        eyebrow="Delivery Hub"
+        title="Global Presence"
+        subTitle="With our software development center in India, we proudly build long-term relationships with clients worldwide."
+        backgroundColor="#FFFFFF"
+        mainContent={<GlobalPresenceCard />}
       />
       <SectionLayout
-        title='Award & Membership'
-        subTitle='Our dedication toward web and mobile app development and consistency towards building extensive design and functionalities help us to achieve our goals and improve our entrepreneur’s spirit. We have been privileged to make a mark and win trophies, which was not possible without your support.'
-        titleBgWidth={190}
-        titleBgPosition={{
-          left: "-10px",
-          top: "60%",
-          transform: "translateY(-40%)"
-        }}
+        eyebrow="Recognition"
+        title="Awards & Memberships"
+        subTitle="Our dedication to thoughtful engineering and design consistency has earned recognition from partners and industry communities alike."
+        backgroundColor="#F7F9FC"
         mainContent={
-          <div className={`${styles.sectionCardWrapper} ${styles.onlyImage}`}>
+          <div className={styles.awardFrame}>
             <Image
-              className={styles.mainImage}
+              className={styles.awardImage}
               src="/assets/images/award-membership.svg"
-              alt="award-membership"
-              width={140}
-              height={43}
+              alt="Zenovise awards and memberships"
+              width={860}
+              height={240}
             />
           </div>
         }
       />
       <Footer />
-    </>
-  )
-}
+    </main>
+  );
+};
 
-export default AboutUs
+export default AboutUs;

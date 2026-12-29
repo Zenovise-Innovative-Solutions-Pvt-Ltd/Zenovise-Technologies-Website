@@ -1,126 +1,174 @@
 @import "../../app/global.module.scss";
 
-.exploreCaseSudiesWrapper {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 100px;
-
-    .exploreCaseStudiesHeaderWrapper {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 26px;
-
-        .exploreCaseHeaderText {
-            font-size: $font-sm;
-            font-weight: 600;
-            color: $gray-600;
-            line-height: 26px;
-            cursor: pointer;
-            position: relative;
-
-            &.selectedCategory {
-                color: $primary-500;
-                &::after {
-                    width: 100%;
-                }
-            }
-
-            &::after {
-                content: "";
-                display: block;
-                width: 0%;
-                height: 3px;
-                background-color: $primary-500;
-                border-radius: 10px;
-                position: absolute;
-                bottom: 0;
-                transition: width 0.3s ease-in-out;
-            }
-
-            &:hover {
-                &::after {
-                    width: 100%;
-                }
-            }
-
-            &:hover {
-                color: $primary-500;
-            }
-        }
-    }
-
-    .exploreCaseContentWrapper {
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 100px;
-
-        @include tablet {
-            gap: 40px;
-        }
-
-        .exploreCaseContent {
-            display: flex;
-            flex-direction: column;
-            gap: 100px;
-
-            &.rightSideContent {
-                margin-top: 116px;
-            }
-
-            .content {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 36px;
-
-                .contentImg {
-                    max-width: 505px;
-                    max-height: 468px;
-                    width: 100%;
-                    height: 100%;
-                }
-
-                .label {
-                    font-size: $font-32;
-                    line-height: 40px;
-                    letter-spacing: 0.5px;
-                    font-weight: 600;
-                    color: $secondary-750;
-
-                    @include tablet {
-                        font-size: $font-lg;
-                    }
-                }
-            }
-        }
-    }
+.exploreWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
-.portfolioSubmitBtn{
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.tabBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 6px 20px -12px rgba(12, 25, 38, 0.1);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
 
-    .readMoreButton {
-        background-color: $primary-500;
-        border-radius: 8px;
-        white-space: nowrap;
-        font-family: unset;
-        padding: 0 30px;
-        height: 40px;
-        border: none;
-        color: $base-white;
-        font-family: unset;
-        transition: 0.2s ease-in-out;
-        cursor: pointer;
-    
-        &:hover {
-            background-color: $primary-600;
-        }
+  @include tablet {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: 16px;
+    padding: 6px;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
+  }
+}
+
+.tabButton {
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: $secondary-400;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $secondary-700;
+  }
+
+  @include tablet {
+    padding: 9px 16px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+}
+
+.tabButtonActive {
+  color: $base-white;
+
+  &:hover {
+    color: $base-white;
+  }
+}
+
+.tabPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: $secondary-700;
+  z-index: 0;
+}
+
+.tabText {
+  position: relative;
+  z-index: 1;
+}
+
+.caseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+
+  @include desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.caseCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 12px 30px -20px rgba(12, 25, 38, 0.14);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(139, 188, 58, 0.5);
+    box-shadow: 0 22px 48px -20px rgba(12, 25, 38, 0.2);
+
+    .caseArrow {
+      background: $primary-500;
+      color: $base-white;
+      border-color: $primary-500;
+    }
+
+    .caseImage {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.caseImageWrap {
+  background: $secondary-50;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.caseImage {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.caseMeta {
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.caseTag {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $primary-700;
+  margin-bottom: 4px;
+}
+
+.caseTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: $secondary-700;
+}
+
+.caseArrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 25, 38, 0.12);
+  color: $secondary-700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
 }

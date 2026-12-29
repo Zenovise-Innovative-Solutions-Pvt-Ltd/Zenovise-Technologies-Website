@@ -1,230 +1,149 @@
 @import "../../app/global.module.scss";
 
-.sectionCardWrapper {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(250px, 1fr));
-    gap: 30px;
-
-    @include large-desktop {
-        grid-template-columns: repeat(1, minmax(150px, 1fr));
-        gap: 40px;
-    }
-
-    &.onlyImage {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .mainImage {
-        width: 100%;
-        height: 100%;
-    }
+.valuesStack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.processCardWrapper {
-    display: flex;
+.valueRow {
+  display: grid;
+  grid-template-columns: 0.42fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 36px 40px;
+  border-radius: 26px;
+  background: $surface-subtle;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(139, 188, 58, 0.45);
+    box-shadow: 0 18px 42px -22px rgba(12, 25, 38, 0.16);
+  }
+
+  @include desktop {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+    gap: 24px;
+    text-align: center;
+  }
+}
+
+.valueRowReversed {
+  grid-template-columns: 1fr 0.42fr;
+
+  .valueImageBox {
+    order: 2;
+  }
+
+  @include desktop {
+    grid-template-columns: 1fr;
+
+    .valueImageBox {
+      order: 0;
+    }
+  }
+}
+
+.valueImageBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 20px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.06);
+
+  img {
+    width: auto;
+    max-height: 150px;
+    height: auto;
+  }
+}
+
+.valueContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include desktop {
     align-items: center;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    width: 100%;
-    height: 100%;
+  }
 }
 
-.globalPresenceSection {
-    margin: 0 50px;
-    border-radius: 100px;
+.valueIndex {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: $primary-700;
+  letter-spacing: 0.1em;
 }
 
-.aboutValuesMainWrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 100px;
-    
-    .aboutValuesWrapper {
-        position: relative;
-        height: 100%;
-        width: 100%;
-        gap: 26px;
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-
-        &:nth-child(1) {
-            .aboutValuesImageWrapper {
-                max-width: 320px;
-            }
-        }
-        
-        &:nth-child(2) {
-            .aboutValuesImageWrapper {
-                max-width: 700px;
-            }
-        }
-        
-        &:nth-child(3) {
-            .aboutValuesImageWrapper {
-                max-width: 550px;
-            }
-        }
-
-        .aboutValuesImageWrapper {
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            
-            img {
-                width: 100%;
-                height: 100%;
-            }
-        }
-
-        .aboutValuesContentBox {
-            display: flex;
-            flex-direction: column;
-            padding: 36px 48px;
-            gap: 24px;
-            max-width: 635px;
-            width: 100%;
-            border: 4px solid transparent;
-            z-index: 1;
-            border-radius: 30px;
-
-            .title {
-                font-size: $font-48;
-                line-height: 60px;
-                color: $secondary-700;
-                font-weight: bold;
-            }
-
-            .description {
-                font-size: $font-lg;
-                line-height: 30px;
-                color: $secondary-400;
-            }
-
-            .coreValuesInnerContent {
-                display: flex;
-                gap: 50px;
-                
-                .coreValuesContent {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 20px;
-
-                    p {
-                        font-weight: 700;
-                        font-size: $font-lg;
-                        line-height: 30px;
-                        color: $secondary-400;
-                    }
-                }
-            }
-        }
-
-        .bgBox {
-            position: absolute;
-            max-width: 612px;
-            max-height: 562px;
-            bottom: -20px;
-            width: 100%;
-            height: 100%;
-            background-color: #F9FAFB;
-        }
-    }
+.valueTitle {
+  font-size: 26px;
+  font-weight: 700;
+  color: $secondary-700;
 }
 
-.squadProfileComponentWrapper {
-    width: 100%;
-    display: flex;
-    align-items: center;
+.valueDesc {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: $secondary-400;
+}
+
+.pillarTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+
+  @include desktop {
     justify-content: center;
-    flex-direction: column;
-    gap: 50px;
+  }
+}
 
-    .squadProfileMainWrapper {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
+.pillarTag {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: $base-white;
+  border: 1px solid rgba(139, 188, 58, 0.4);
+  color: $secondary-700;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-        .squadMemberCategory {
-            padding: 8px 16px;
-            border: 1px solid $gray-500;
-            border-radius: 100px;
-            cursor: pointer;
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 
-            &.squadSeleted {
-                background-color: $primary-500;
+  @include desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-                .categoryName {
-                    color: $base-white;
-                }
-            }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
 
-            &:hover {
-                background-color: $primary-500;
+.awardFrame {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px;
+  border-radius: 26px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 14px 36px -22px rgba(12, 25, 38, 0.14);
+  display: flex;
+  justify-content: center;
 
-                .categoryName {
-                    color: $base-white;
-                }
-            }
+  @include mobile {
+    padding: 20px;
+  }
+}
 
-            .categoryName {
-                font-size: $font-sm;
-                line-height: 22px;
-                font-weight: 500;
-                color: $secondary-750;
-            }
-        }
-    }
-
-    .selectedMembersCategoryContent {
-        width: 100%;
-        display: grid;
-        align-items: center;
-        justify-content: center;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 30px;
-
-        .memberCategoryContent {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-
-            img {
-                border-radius: 50%;
-                object-fit: cover;
-            }
-
-            .memberInfo {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 4px;
-
-                .memberName {
-                    color: $secondary-700;
-                    font-size: $font-md;
-                    line-height: 22px;
-                    font-weight: 600;
-                } 
-                
-                .memberDesignation {
-                    color: $secondary-400;
-                    font-size: $font-xs;
-                    line-height: 16px;
-                    font-weight: 500;
-                }
-            }
-        }
-    }
+.awardImage {
+  width: 100%;
+  height: auto;
 }

@@ -1,34 +1,31 @@
-import React from 'react'
-import HeroSection from '../HeroSection'
-import styles from './portfolio.module.scss'
-import Footer from '../footer/footer'
-import SectionLayout from '../commonComponent/sectionLayout'
-import ExploreCaseSudies from './exploreCaseSudies'
+import React from "react";
+import HeroSection from "../HeroSection";
+import Footer from "../footer/footer";
+import SectionLayout from "../commonComponent/sectionLayout";
+import ExploreCaseSudies from "./exploreCaseSudies";
+import HireDeveloperSection from "../commonComponent/hireDeveloperSection";
+import ContactUsSection from "../commonComponent/contactUsSection";
 
 const Portfolio = () => {
   return (
-    <>
-      <HeroSection 
-        title={"Our Best Work"}
-        subTitle={"Explore Our Case Studies & Latest Success Best Work."}
+    <main>
+      <HeroSection
+        title="Our Best Work"
+        subTitle="Explore our case studies and recent partnerships spanning product design, web & mobile engineering, and conversion-focused growth."
         hideInfoCard
       />
       <SectionLayout
-        title='Explore Our Case Studies & Latest Sucess Stories.'
-        backgroundColor='#F9FAFB'
-        titleBgWidth={300}
-        titleBgPosition={{
-          left: "35%",
-          top: "20%",
-          transform: "translateY(-40%)"
-        }}
-        mainContent={
-          <ExploreCaseSudies />
-        }
+        eyebrow="Selected Projects"
+        title="Explore Our Case Studies & Success Stories"
+        subTitle="Filter by discipline to see how we help ambitious brands ship polished, high-performing digital products."
+        backgroundColor="#F7F9FC"
+        mainContent={<ExploreCaseSudies />}
       />
+      <HireDeveloperSection />
+      <ContactUsSection />
       <Footer />
-    </>
-  )
-}
+    </main>
+  );
+};
 
-export default Portfolio
+export default Portfolio;

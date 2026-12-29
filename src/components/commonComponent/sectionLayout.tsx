@@ -1,106 +1,111 @@
-import React from 'react'
-import styles from "./commonComponent.module.scss"
-import Image from 'next/image'
+import React from "react";
+import Link from "next/link";
+import styles from "./commonComponent.module.scss";
+import { Reveal } from "../motion/MotionPrimitives";
+import { ArrowRightIcon } from "./icons";
 
 interface ISectionLayoutProps {
-    title: string;
-    subTitle?: string;
-    mainContent?: any;
-    buttonText?: string;
-    titleBgWidth?: number;
-    backgroundColor?: string;
-    titleBgPosition?: {
-        top?: string;
-        left?: string;
-        right?: string;
-        transform?: string;
-    };
-    titleColor?: string;
-    subTitleColor?: string;
-    className?: string;
-    showVectorImage?: boolean;
-    vectorImageStyle?: any;
+  title: string;
+  subTitle?: string;
+  mainContent?: React.ReactNode;
+  buttonText?: string;
+  buttonHref?: string;
+  eyebrow?: string;
+  titleBgWidth?: number;
+  backgroundColor?: string;
+  titleBgPosition?: {
+    top?: string;
+    left?: string;
+    right?: string;
+    transform?: string;
+  };
+  titleColor?: string;
+  subTitleColor?: string;
+  className?: string;
+  showVectorImage?: boolean;
+  vectorImageStyle?: React.CSSProperties;
 }
 
 const SectionLayout = (props: ISectionLayoutProps) => {
+  const {
+    title,
+    subTitle,
+    mainContent,
+    backgroundColor,
+    buttonText,
+    buttonHref = "/services",
+    eyebrow,
+    titleColor,
+    subTitleColor,
+    className,
+    showVectorImage,
+  } = props;
 
-    const {
-        title,
-        subTitle,
-        mainContent,
-        titleBgPosition,
-        backgroundColor,
-        buttonText,
-        titleBgWidth,
-        titleColor,
-        subTitleColor,
-        className,
-        showVectorImage,
-        vectorImageStyle
-    } = props;
+  const isDark =
+    backgroundColor?.toLowerCase() === "#0b0f13" ||
+    backgroundColor?.toLowerCase() === "#020912" ||
+    backgroundColor?.toLowerCase() === "#061b37" ||
+    backgroundColor?.toLowerCase() === "#0c1926" ||
+    titleColor?.toLowerCase() === "#ffffff";
 
-    return (
-        <section className={styles.sectionLayoutMainWrapper}>
-            <div
-                className={`${styles.sectionLayoutInnerMainWrapper} ${className}`}
-                style={{
-                    backgroundColor: backgroundColor,
-                    position: "relative",
-                    overflow: "hidden",
-                }}
+  return (
+    <section
+      className={`${styles.sectionRoot} ${isDark ? styles.sectionDark : ""} ${
+        className || ""
+      }`}
+      style={backgroundColor ? { backgroundColor } : undefined}
+    >
+      {showVectorImage && (
+        <>
+          <div className={styles.darkGlowTop} aria-hidden="true" />
+          <div className={styles.darkGlowBottom} aria-hidden="true" />
+          <div className={styles.darkGrid} aria-hidden="true" />
+        </>
+      )}
+
+      <div className={styles.sectionInner}>
+        <Reveal className={styles.sectionHeader}>
+          {eyebrow && (
+            <span
+              className={`${styles.sectionEyebrow} ${
+                isDark ? styles.sectionEyebrowDark : ""
+              }`}
             >
-                {showVectorImage && 
-                    <div 
-                        className={styles.vectorImageWrapper}
-                        style={{...vectorImageStyle}}
-                    >
-                        <Image
-                            className={styles.vectorImage}
-                            src="/assets/images/vector-stroke.svg"
-                            alt="vector-stroke"
-                            width={100}
-                            height={60}
-                        />
-                    </div>
-                }
-                <div className={styles.sectionLayoutContentWrapper}>
-                    <div className={styles.layoutInnerContent}>
-                        <h1 
-                            className={styles.titleWrapper}
-                            style={titleColor ? {
-                                color: titleColor,
-                            } : {}}
-                        >
-                            {title}
-                            {titleBgWidth && <div 
-                                className={styles.titleObjectWrapper}
-                                style={titleBgPosition}
-                            >
-                                <Image
-                                    className={styles.titleObjImage}
-                                    src="/assets/images/text-bg-object.svg"
-                                    alt="text-bg-object"
-                                    width={titleBgWidth}
-                                    height={60}
-                                />
-                            </div>}
-                        </h1>
-                        <div className={styles.divider}></div>
-                        {subTitle && <p 
-                            className={styles.subTitleWrapper}
-                            style={subTitleColor ? {
-                                color: subTitleColor,
-                            } : {}}
-                        >
-                            {subTitle}
-                        </p>}
-                        {buttonText && <button className={styles.readMoreButton}>{buttonText}</button>}
-                    </div>
-                    {mainContent}
-                </div>
-            </div>
-        </section>
-    )
-}
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            className={styles.sectionTitle}
+            style={titleColor ? { color: titleColor } : undefined}
+          >
+            {title}
+          </h2>
+          <div className={styles.sectionRule} aria-hidden="true" />
+          {subTitle && (
+            <p
+              className={styles.sectionSubtitle}
+              style={subTitleColor ? { color: subTitleColor } : undefined}
+            >
+              {subTitle}
+            </p>
+          )}
+          {buttonText && (
+            <Link
+              href={buttonHref}
+              className={`${styles.sectionButton} ${
+                isDark ? styles.sectionButtonDark : ""
+              }`}
+            >
+              <span>{buttonText}</span>
+              <ArrowRightIcon size={16} />
+            </Link>
+          )}
+        </Reveal>
 
-export default SectionLayout
+        {mainContent && <div className={styles.sectionBody}>{mainContent}</div>}
+      </div>
+    </section>
+  );
+};
+
+export default SectionLayout;

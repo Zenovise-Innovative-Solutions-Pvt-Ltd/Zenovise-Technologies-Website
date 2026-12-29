@@ -1,260 +1,239 @@
 @import "../../app/global.module.scss";
 
-.footerMainInfoBoxWrapper {
-    display: flex;
-    justify-content: space-between;
-    background-color: $secondary-750;
-    border-radius: 50px;
-    border: 4px solid white;
-    padding: 40px 88px 64px 88px;
-    margin: auto;
-    width: 70%;
-    position: relative;
-    overflow: hidden;
-    gap: 16px;
-    flex-wrap: wrap;
+.footerRoot {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 0;
+  background: #060e16;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: $base-white;
+  padding: 84px 32px 36px;
 
-    @include large-desktop {
-        width: 90%;
-    }
-
-    @include desktop {
-        padding: 40px;
-    }
-
-    .footerMainInfoWrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        z-index: 1;
-
-        .infoTitleWrapper {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-
-            .infoTitleIconWrapper {
-                width: 54px;
-                height: 54px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
-                background-color: $primary-500;
-            }
-
-            .infoText {
-                font-size: $font-lg;
-                line-height: 26px;
-                font-weight: bold;
-                color: $base-white;
-            }
-
-            .infoInnerTitle {
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-
-                .infoSubText {
-                    list-style-type: none;
-                    text-decoration: none;
-                }
-            }
-
-            .infoSubText {
-                font-size: $font-md;
-                line-height: 22px;
-                color: $base-white;
-            }
-        }
-    }
-
-    .leftVectionImageWrapper {
-        position: absolute;
-        left: -65px;
-        transform: scale(1, -1) rotate(37deg);
-        top: -194px;
-
-        .vectorImgLeft {
-            height: 100%;
-        }
-    }
-
-    .rightVectionImageWrapper {
-        position: absolute;
-        right: -112px;
-        transform: rotate(75deg);
-        top: -62px;
-
-        .vectorImgRight {
-            height: 100%;
-        }
-    }
+  @include tablet {
+    padding: 64px 20px 28px;
+  }
 }
 
-.footerBottomPartWrapper {
-    width: 100%;
-    height: 100%;
-    margin-top: -135px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-    background: linear-gradient(-90deg, rgba(62, 76, 73, 1) 0%, rgba(12, 25, 38, 1) 40%);
+/* Subtle oversized Zenovise outline watermark cleanly framed bottom-right */
+.watermarkSvg {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  width: 240px;
+  height: auto;
+  opacity: 0.075;
+  pointer-events: none;
+  user-select: none;
 
-    .footerSiteMapListWrapper {
-        padding-top: 175px;
-        width: 75%;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 16px;
-
-        .footerSiteMapListInnerWrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
-
-            .footerSiteMapListInner {
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 100px;
-
-                @include tablet {
-                    gap: 16px;
-                }
-            }
-
-            .footerButtonWrapper {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
-
-                .footerButton {
-                    background-color: $secondary-750;
-                    height: 48px;
-                    width: 48px;
-                    border-radius: 30px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: all 0.3s ease-in-out;
-
-                    &:hover {
-                        transform: scale(1.1);
-                        background-color: lighten($secondary-750, 10%);
-                        box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.2);
-                    }
-
-                    .vectorImgRight {
-                        transition: transform 0.3s ease-in-out;
-                    }
-
-                    &:hover .vectorImgRight {
-                        transform: rotate(360deg);
-                    }
-                }
-            }
-        }
-
-        .footerSiteMapList {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            justify-content: flex-start;
-            align-items: flex-start;
-
-            .footerSiteMapListTitle {
-                font-size: $font-lg;
-                color: $base-white;
-                font-weight: bold;
-                line-height: 26px;
-            }
-
-            .footerSiteMapListItemWrapper {
-                display: flex;
-                gap: 40px;
-
-                .footerSiteMapListItem {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 20px;
-
-                    a {
-                        font-size: $font-sm;
-                        text-decoration: none;
-                        color: $gray-600;
-                    }
-
-                    .footerSiteMapListIconWrapper {
-                        display: flex;
-                        gap: 6px;
-                        align-items: center;
-                    }
-                }
-            }
-        }
-    }
-
-    .footerCopyrightWrapper {
-        width: 72%;
-        display: flex;
-        justify-content: space-between;
-        border-top: 2px solid $secondary-200;
-        padding-top: 24px;
-        padding-bottom: 36px;
-        align-items: flex-end;
-        gap: 16px;
-
-        .footerBottomImage {
-            max-width: 285px;
-            max-height: 36px;
-            width: 100%;
-            height: 100%;
-
-            img {
-                width: 100%;
-                height: 100%;
-            }
-        }
-
-        .copyRightReservedText {
-            font-size: $font-sm;
-            line-height: 20px;
-            color: $base-white;
-        }
-    }
+  @include tablet {
+    width: 180px;
+    right: 16px;
+    bottom: 18px;
+  }
 }
 
-// 🔥 Hover underline effect for footer links
-.footerSiteMapListItem a {
-    position: relative;
-    display: inline-block;
-    color: $gray-600;
-    text-decoration: none;
+.footerContainer {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr 0.9fr 1.25fr;
+  gap: 48px;
+  padding-bottom: 64px;
+
+  @include desktop {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 44px;
+  }
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footerLogo img {
+  height: 26px;
+  width: auto;
+}
+
+.brandTagline {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 270px;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.socialLink {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, transform 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: $primary-500;
+    border-color: $primary-500;
+  }
+}
+
+.linkCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.colTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  a {
+    font-size: 14px;
     font-weight: 500;
-    padding-bottom: 2px;
-    transition: color 0.3s ease;
-
-    &::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 2px;
-        width: 0;
-        background-color: $base-white; // your brand color
-        transition: width 0.3s ease;
-    }
+    color: rgba(255, 255, 255, 0.86);
+    transition: color 0.2s ease;
 
     &:hover {
-        color: $base-white;
+      color: $primary-400;
     }
+  }
+}
 
-    &:hover::after {
-        width: 100%;
+.newsletterCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.newsletterNote {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 320px;
+}
+
+.newsletterForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.newsletterInput {
+  width: 100%;
+  max-width: 300px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: $base-white;
+  color: $secondary-700;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: #6b7b8c;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(139, 188, 58, 0.38);
+  }
+}
+
+.newsletterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(139, 188, 58, 0.22);
+  color: $base-white;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+
+  &:hover {
+    background: $primary-500;
+    transform: translateY(-1px);
+  }
+}
+
+.subscribedMsg {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: $primary-400;
+  padding: 10px 0;
+}
+
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.copyright {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+
+  a {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $primary-400;
     }
+  }
 }

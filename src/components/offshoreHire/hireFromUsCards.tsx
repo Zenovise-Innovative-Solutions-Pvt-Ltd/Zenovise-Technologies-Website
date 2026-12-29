@@ -1,30 +1,42 @@
-import React from 'react'
-import styles from './offshoreHire.module.scss'
-import { hireFromUsReasons } from '../helper/utils'
-import Image from 'next/image'
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { motion } from "motion/react";
+import styles from "./offshoreHire.module.scss";
+import { hireFromUsReasons } from "../helper/utils";
+import { EASE_SIGNATURE } from "../motion/MotionPrimitives";
 
 const HireFromUsCards = () => {
   return (
-    <div className={styles.hireFromUsMainWrapper}>
-      {hireFromUsReasons.map((reasons, index) => (
-        <div key={index} className={styles.hireFromUsCardWrapper}>
-          <div className={styles.hireFromUsContentWrapper}>
-            <p className={styles.mainContentText}>{reasons.title}</p>
-            <p className={styles.mainContentSubText}>{reasons.subTitle}</p>
-          </div>
-          <div className={styles.hireFromUsImage}>
+    <div className={styles.reasonsGrid}>
+      {hireFromUsReasons.map((reason, index) => (
+        <motion.article
+          key={reason.title}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{
+            duration: 0.55,
+            delay: index * 0.06,
+            ease: EASE_SIGNATURE,
+          }}
+          className={styles.reasonCard}
+        >
+          <div className={styles.reasonIconWrap}>
             <Image
-                className={styles.mainImage}
-                src={`/assets/images/${reasons.imgName}.svg`}
-                alt={reasons.imgName}
-                width={100}
-                height={100}
+              src={`/assets/images/${reason.imgName}.svg`}
+              alt={reason.title}
+              width={56}
+              height={56}
             />
           </div>
-        </div>
+          <h3 className={styles.reasonTitle}>{reason.title}</h3>
+          <p className={styles.reasonDesc}>{reason.subTitle}</p>
+        </motion.article>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default HireFromUsCards
+export default HireFromUsCards;

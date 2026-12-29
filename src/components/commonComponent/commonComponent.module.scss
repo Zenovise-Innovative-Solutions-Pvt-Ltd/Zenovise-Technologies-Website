@@ -1,723 +1,1568 @@
 @import "../../app/global.module.scss";
 
-.sectionLayoutMainWrapper {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    position: relative;
+/* =========================================================================
+   SECTION LAYOUT
+   ========================================================================= */
 
-    .sectionLayoutInnerMainWrapper {
-        display: flex;
-        position: relative;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        padding: 100px 0;
-        
-        .sectionLayoutContentWrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 50px;
-            height: 100%;
-            max-width: 80%;
-            width: 100%;
-    
-            .layoutInnerContent {
-                display: flex;
-                flex-direction: column;
-                text-align: center;
-                align-items: center;
-                gap: 14px;
-    
-                .titleWrapper {
-                    color: $secondary-700;
-                    font-weight: 700;
-                    font-size: $font-48;
-                    position: relative;
+.sectionRoot {
+  position: relative;
+  width: 100%;
+  padding: 104px 32px;
+  overflow: hidden;
 
-                    @include desktop {
-                        font-size: $font-40;
-                    }
-    
-                    .titleObjectWrapper {
-                        height: 100%;
-                        position: absolute;
+  @include desktop {
+    padding: 80px 24px;
+  }
 
-                        @include desktop {
-                            top: 50% !important;
-                            left: 50% !important;
-                            transform: translate(-50%, -50%) !important;
-                        }
-    
-                        .titleObjImage {
-                            height: 100%;
-                        }
-                    }
-                }
-        
-                .divider {
-                    background-color: $primary-600;
-                    width: 2px;
-                    height: 50px;
-                }
-        
-                .subTitleWrapper {
-                    color: $secondary-400;
-                    font-size: $font-lg;
-                }
-            }
-        }
-    
-        .vectorImageWrapper {
-            position: absolute;
-            color: transparent;
-            position: absolute;
-            top: -28px;
-            transform: rotate(-5deg);
-            left: 0;
-            
-            .vectorImage {
-                width: 510px;
-                height: 340px;
-            }
-        }
-    }
-
+  @include mobile {
+    padding: 64px 18px;
+  }
 }
 
-.readMoreButton {
-    background-color: $primary-500;
-    border-radius: 8px;
-    white-space: nowrap;
-    font-family: unset;
-    padding: 0 30px;
-    height: 40px;
-    border: none;
-    color: $base-white;
-    font-family: unset;
-    transition: 0.2s ease-in-out;
-    cursor: pointer;
-
-    &:hover {
-        background-color: $primary-600;
-    }
+.sectionDark {
+  color: $base-white;
 }
 
-.sectionCardInnerInfo {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 16px;
-    padding: 45px 42px 32px 42px;
-    border-width: 0 0 0 8px;
+.darkGlowTop {
+  position: absolute;
+  top: -140px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 188, 58, 0.16) 0%,
+    rgba(139, 188, 58, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.darkGlowBottom {
+  position: absolute;
+  bottom: -160px;
+  left: -100px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(54, 86, 119, 0.25) 0%,
+    rgba(54, 86, 119, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.darkGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+
+.sectionInner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+
+  @include tablet {
+    gap: 40px;
+  }
+}
+
+.sectionHeader {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sectionEyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(139, 188, 58, 0.12);
+  border: 1px solid rgba(139, 188, 58, 0.28);
+  color: $primary-700;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 16px;
+}
+
+.sectionEyebrowDark {
+  background: rgba(139, 188, 58, 0.14);
+  border-color: rgba(139, 188, 58, 0.35);
+  color: $primary-400;
+}
+
+.sectionTitle {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: $secondary-700;
+  text-wrap: balance;
+}
+
+.sectionRule {
+  width: 52px;
+  height: 3px;
+  border-radius: 999px;
+  background: $primary-500;
+  margin: 20px 0;
+}
+
+.sectionSubtitle {
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  line-height: 1.72;
+  color: $secondary-400;
+}
+
+.sectionButton {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: $secondary-700;
+  color: $base-white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    background: $primary-500;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -8px rgba(139, 188, 58, 0.5);
+  }
+}
+
+.sectionButtonDark {
+  background: $primary-500;
+  color: $base-white;
+
+  &:hover {
+    background: $primary-600;
+  }
+}
+
+.sectionBody {
+  width: 100%;
+}
+
+/* =========================================================================
+   SERVICE CARD
+   ========================================================================= */
+
+.serviceCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 24px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 10px 30px -18px rgba(12, 25, 38, 0.14);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(139, 188, 58, 0.45);
+    box-shadow: 0 22px 48px -20px rgba(12, 25, 38, 0.2);
+
+    .serviceArrow {
+      transform: translate(3px, -3px);
+    }
+
+    .serviceFooterLink {
+      color: $primary-700;
+    }
+  }
+}
+
+.serviceCardGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.serviceCardTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.serviceIconBadge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $secondary-700;
+  border: 1px solid rgba(12, 25, 38, 0.06);
+}
+
+.serviceIndex {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: $gray-600;
+  letter-spacing: 0.08em;
+}
+
+.serviceCardBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.serviceTag {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $primary-700;
+}
+
+.serviceTitle {
+  font-size: 21px;
+  font-weight: 700;
+  color: $secondary-700;
+}
+
+.serviceDesc {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: $secondary-400;
+}
+
+.serviceFooterLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: $secondary-700;
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.serviceArrow {
+  transition: transform 0.25s ease;
+}
+
+/* =========================================================================
+   PROCESS CARD
+   ========================================================================= */
+
+.processCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 10px 26px -18px rgba(12, 25, 38, 0.14);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(139, 188, 58, 0.5);
+    box-shadow: 0 18px 38px -18px rgba(12, 25, 38, 0.2);
+
+    .processStepBadge {
+      background: $primary-500;
+      color: $base-white;
+      border-color: $primary-500;
+    }
+  }
+}
+
+.processTopRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.processStepBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(139, 188, 58, 0.12);
+  border: 1px solid rgba(139, 188, 58, 0.3);
+  color: $primary-700;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.processLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(139, 188, 58, 0.4), transparent);
+}
+
+.processTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: $secondary-700;
+  line-height: 1.3;
+}
+
+.processDesc {
+  font-size: 14px;
+  line-height: 1.62;
+  color: $secondary-400;
+}
+
+/* =========================================================================
+   INDUSTRY CARD
+   ========================================================================= */
+
+.industryCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 30px 28px 34px;
+  border-radius: 20px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.09);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(139, 188, 58, 0.5);
+    box-shadow: 0 20px 44px -22px rgba(12, 25, 38, 0.16);
+
+    .industryIconBox {
+      background: $secondary-700;
+      border-color: $secondary-700;
+      color: $primary-400;
+    }
+
+    .industryIdx {
+      color: $primary-600;
+    }
+
+    .industryAccentBar {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.industryTopRow {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.industryIconBox {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: $secondary-50;
+  border: 1px solid rgba(12, 25, 38, 0.07);
+  color: $secondary-700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.28s ease, color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.industryIdx {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $gray-600;
+  transition: color 0.25s ease;
+}
+
+.industryTitle {
+  position: relative;
+  z-index: 1;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $secondary-700;
+}
+
+.industrySubtitle {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 1.62;
+  color: $secondary-400;
+}
+
+.industryAccentBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: $primary-500;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   FEATURED PROJECTS CAROUSEL (motion.dev)
+   ========================================================================= */
+
+.projectCarouselRoot {
+  width: 100%;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.projectViewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.projectSlideCard {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+
+  @include desktop {
+    grid-template-columns: 1fr;
+    padding: 36px 28px;
+    gap: 32px;
+  }
+
+  @include mobile {
+    padding: 26px 20px;
+  }
+}
+
+.projectInfoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.projectMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.projectCategoryPill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(139, 188, 58, 0.16);
+  border: 1px solid rgba(139, 188, 58, 0.35);
+  color: $primary-400;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.projectSlideCount {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: $gray-600;
+  font-variant-numeric: tabular-nums;
+}
+
+.projectTitle {
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  color: $base-white;
+  line-height: 1.16;
+}
+
+.projectDesc {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: $gray-500;
+}
+
+.projectMetricBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: $base-white;
+  font-size: 13.5px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.projectMetricDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $primary-500;
+}
+
+.projectTagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.projectTag {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: $gray-600;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.projectCtaRow {
+  padding-top: 6px;
+}
+
+.projectCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: $primary-500;
+  color: $base-white;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 26px -8px rgba(139, 188, 58, 0.5);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    background: $primary-600;
+    transform: translateY(-2px);
+  }
+}
+
+.projectVisualCol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.projectFrame {
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(6, 27, 55, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 14px;
+  box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.55);
+}
+
+.projectImage {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  user-select: none;
+}
+
+.carouselControlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 6px;
+  flex-wrap: wrap;
+}
+
+.carouselProgressList {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.carouselProgressTrack {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+.carouselProgressTrackActive {
+  flex: 1.8;
+}
+
+.carouselProgressFill {
+  position: absolute;
+  inset: 0;
+  background: $primary-500;
+  transform-origin: left;
+  border-radius: 999px;
+}
+
+.carouselCounter {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: $base-white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.carouselCounterSlash,
+.carouselCounterTotal {
+  color: $gray-600;
+}
+
+.carouselArrowGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carouselArrowBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: $base-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    background: $primary-500;
     border-color: $primary-500;
-    border-style: solid;
-    overflow: hidden;
-
-    .sectionCardEllipse {
-        position: absolute;
-        width: 319px;
-        height: 264px;
-        border-radius: 50%;
-        right: -52px;
-        top: -58px;
-    }
-
-    .sectionCardImage {
-        position: absolute;
-        top: 10px;
-        right: 0;
-    }
-
-    .sectionCardCount {
-        font-size: $font-72;
-        font-weight: 700;
-        color: $secondary-700;
-    }
-
-    .sectionCardContent {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        z-index: 1;
-        
-        .title {
-            color: $secondary-750;
-            font-size: $font-30;
-            font-weight: 700;
-        }
-        
-        .description {
-            color: $secondary-300;
-            font-size: $font-lg;
-        }
-    }
+  }
 }
 
-.cardOuterWrapper {
-    width: 100%;
-    max-width: 255px;
-    max-height: 147px;
-    height: 100%;
+/* =========================================================================
+   TESTIMONIALS CAROUSEL (motion.dev)
+   ========================================================================= */
+
+.testimonialCarouselRoot {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.testimonialViewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 2px;
+}
+
+.testimonialGrid {
+  display: grid;
+  gap: 24px;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.testimonialCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 32px 28px;
+  border-radius: 24px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 12px 32px -20px rgba(12, 25, 38, 0.14);
+  height: 100%;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139, 188, 58, 0.45);
+    box-shadow: 0 20px 44px -20px rgba(12, 25, 38, 0.2);
+  }
+}
+
+.testimonialTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.starRow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: $primary-500;
+}
+
+.quoteGlyph {
+  font-family: Georgia, serif;
+  font-size: 46px;
+  line-height: 0.7;
+  color: rgba(139, 188, 58, 0.3);
+  user-select: none;
+}
+
+.testimonialText {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: $secondary-400;
+  flex: 1;
+}
+
+.testimonialAuthor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(12, 25, 38, 0.07);
+}
+
+.authorAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, $secondary-700, $secondary-500);
+  color: $base-white;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.authorName {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: $secondary-700;
+}
+
+.authorRole {
+  font-size: 12.5px;
+  color: $secondary-200;
+}
+
+.testimonialFooterControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.testimonialDots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.testimonialDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: $gray-500;
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.testimonialDotActive {
+  width: 28px;
+  background: $primary-500;
+}
+
+.testimonialArrowGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.testimonialArrowBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.14);
+  color: $secondary-700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: $primary-500;
+    border-color: $primary-500;
+    color: $base-white;
+  }
+}
+
+.testimonialMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $secondary-700;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $primary-700;
+  }
+}
+
+/* =========================================================================
+   HIRE DEVELOPER BAND
+   ========================================================================= */
+
+.hireBannerRoot {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 32px;
+  background: linear-gradient(135deg, $secondary-600 0%, $secondary-800 100%);
+  color: $base-white;
+
+  @include tablet {
+    padding: 72px 20px;
+  }
+}
+
+.hireBannerGlow {
+  position: absolute;
+  top: -120px;
+  right: 5%;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 188, 58, 0.22) 0%,
+    rgba(139, 188, 58, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.hireBannerGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+
+.hireBannerInner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 56px;
+
+  @include desktop {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.hireBannerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hireEyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(139, 188, 58, 0.16);
+  border: 1px solid rgba(139, 188, 58, 0.35);
+  color: $primary-400;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.hireTitle {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  color: $base-white;
+  line-height: 1.12;
+}
+
+.hireDesc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: $gray-500;
+  max-width: 560px;
+}
+
+.hirePerks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 8px;
+
+  li {
     display: flex;
-    position: relative;
-    
-    .cardCircle {
-        width: 30px;
-        height: 30px;
-        background-color: $primary-500;
-        border-radius: 50%;
-        position: absolute;
-    }
-
-    .cardInnerWrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        justify-content: center;
-        border-radius: 40px;
-        background-color: $base-white;
-        gap: 10px;
-        width: 100%;
-        padding: 40px 10px;
-        border: 2px solid transparent;
-        z-index: 1;
-    
-        .cardText {
-            color: $secondary-900;
-            font-weight: 700;
-            font-size: $font-xl;
-        }
-    }
-}
-
-.carousel {
-    overflow: hidden;
-    height: 100%;
-    width: 90%;
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-
-    .carouselContainer {
-        position: relative;
-        width: 100%;
-        height: 472px;
-    }
-}
-
-.buttonsContainer {
-    width: 100%;
-	display: flex;
-	justify-content: center;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: $base-white;
 
-    button {
-        font-family: unset;
-        border: none;
-        background-color: transparent;
-        cursor: pointer;
-
-        &:hover {
-            opacity: 0.9;
-        }
-        
-        &:focus {
-            outline: none;
-        }
+    svg {
+      color: $primary-500;
+      flex-shrink: 0;
     }
+  }
 }
 
-.recentProjectsMainWrapper {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    gap: 112px;
-    background-color:#0B0F13;
-
-    @include tablet {
-        gap: 60px;
-        flex-direction: column;
-    }
-
-    .recentProjectsContentWrapper {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-
-        .title {
-            color: $gray-500;
-            font-size: $font-32;
-            line-height: 40px;
-        }
-
-        .contentWrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-
-            .innerContent {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-
-                .contentTitle {
-                    color: $gray-500;
-                    font-size: $font-md;
-                    line-height: 22px;
-                }
-
-                .contentDesc {
-                    color: $gray-600;
-                    font-size: $font-md;
-                    line-height: 22px;
-                }
-            }
-        }
-
-        .readMoreBtnWrapper {
-            width: 196px;
-
-            .readMoreButton {
-                font-family: unset;
-                font-size: $font-md;
-            }
-        }
-    }
+.hireActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.industriesCardOuterWrapper {
-    width: 100%;
-    max-height: 255px;
-    max-width: 270px;
-    height: 100%;
-    display: flex;
-    position: relative;
-    
-    .industriesCardCircle {
-        width: 30px;
-        height: 30px;
-        background-color: $primary-500;
-        border-radius: 50%;
-        position: absolute;
-    }
+.hirePrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: $primary-500;
+  color: $base-white;
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -8px rgba(139, 188, 58, 0.5);
+  transition: transform 0.25s ease, background-color 0.25s ease;
 
-    .industriesCardInnerWrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        justify-content: center;
-        border-radius: 48px;
-        gap: 10px;
-        width: 100%;
-        border: 1px solid transparent;
-        z-index: 1;
-        overflow: hidden;
-    
-        .industriesCardText {
-            color: $secondary-900;
-            font-weight: 700;
-            font-size: $font-xl;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            width: 100%;
-            height: 100%;
-            padding: 36px 32px;
-
-            .industriesCardImgWrapper {
-                width: 200px;
-                height: 140px;
-                position: relative;
-                .industriesCardImg {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                }
-            }
-
-        }
-    }
+  &:hover {
+    background: $primary-600;
+    transform: translateY(-2px);
+  }
 }
 
-// Client comments
+.hireSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: $base-white;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 
-.commentOuterWrapper {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    margin: 16px 0 90px 0;
-
-    .commentCardWrapper {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 30px 20px;
-        border: 2px solid transparent;
-        border-radius: 24px;
-        gap: 16px;
-        min-height: 284px;
-        height: 354px;
-        position: relative;
-    
-        .commentTopImage {
-            position: absolute;
-            top: -20px;
-            left: 32px;
-        }
-    
-        .commentBottomImage {
-            position: absolute;
-            bottom: -20px;
-            right: 32px;
-        }
-    
-        .commentCardComment {
-            color: $secondary-300;
-            font-size: $font-md;
-            line-height: 26px;
-            font-weight: 500;
-        }
-    
-        .commentCardName {
-            color: $primary-600;
-            font-size: $font-lg;
-            line-height: 26px;
-            font-weight: 600;
-        }
-    }
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
 }
 
-// Hire Developer
-.hireDeveloperMainWrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(90deg, rgba(62, 76, 73, 1) 0%, rgba(12, 25, 38, 1) 70%);
+.hireVisual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  img {
     width: 100%;
+    max-width: 440px;
     height: auto;
-    position: relative;
-    overflow: hidden;
-
-    .hireDeveloperInnerWrapper {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-        width: 70%;
-        margin: 36px auto;
-        z-index: 1;
-
-        @include large-desktop {
-            flex-direction: column-reverse;
-            justify-content: center;
-
-            .hireDeveloperContent {
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-            }
-        }
-
-        .hireDeveloperContent {
-            display: flex;
-            flex-direction: column;
-            gap: 36px;
-
-            .hireDeveloperContentInner {
-                display: flex;
-                flex-direction: column;
-                gap: 24px;
-
-                .title {
-                    font-size: $font-40;
-                    color: $base-white;
-                    line-height: 50px;
-                    font-weight: bold;
-                    padding-bottom: 24px;
-                    border-bottom: 2px solid #3e3e3e;
-                }
-
-                .label {
-                    font-size: $font-md;
-                    line-height: 20px;
-                    color: $base-white;
-                }
-            }
-
-            .hireButtonWrapper {
-                .hireButton {
-                    background-color: transparent;
-                    border-radius: 8px;
-                    color: $base-white;
-                    padding: 16px 42px;
-                    font-family: unset;
-                    border: 2px solid $gray-500;
-                }
-            }
-        }
-
-        .developerImgWrapper {
-            max-width: 415px;
-            max-height: 360px;
-            width: 100%;
-            height: 100%;
-
-            .dedicatedImg {
-                width: 100%;
-                height: 100%;
-            }
-        }
-    }
-
-    .vectorImageWrapper {
-        right: -100px;
-        transform: scale(-1, 1) rotate(-5deg);
-        position: absolute;
-        top: -10px;
-
-        .vectorImage {
-            width: 500px;
-            height: 100%;
-        }
-    }
+  }
 }
 
-// Contact us section
-.contactUsSectionWrapper {
-    display: flex;
-    justify-content: center;
-    width: 80%;
-    margin: 100px auto;
-    gap: 50px;
+.hireFloatingChipTop,
+.hireFloatingChipBottom {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(12, 25, 38, 0.84);
+  border: 1px solid rgba(139, 188, 58, 0.42);
+  color: $base-white;
+  font-size: 12.5px;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  white-space: nowrap;
 
-    @include large-desktop {
-        align-items: center;
-        flex-direction: column;
+  svg {
+    color: $primary-400;
+  }
 
-        .contactCardWrapper {
-            align-items: center;
-            justify-content: center;
-            width: 100% !important;
-            flex-direction: row !important;
-            flex-wrap: wrap;
-        }
-    }
-
-    .contactCardWrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 47px;
-        width: 30%;
-        
-        .cardWrapper {
-            display: flex;
-            align-items: center;
-            max-width: 400px;
-            width: 100%;
-            gap: 32px;
-            padding: 32px 36px;
-            border-radius: 18px;
-            border: 1px solid #E2E8EE;
-            transition: 0.2s ease-in-out;
-            cursor: pointer;
-
-            &:hover {
-                box-shadow: 0px 8px 10px rgba(54, 86, 119, 0.1);
-            }
-
-            .cardContentWrapper {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-
-                .title {
-                    font-size: $font-24;
-                    font-weight: bold;
-                    line-height: 30px;
-                    color: $secondary-750;
-                }
-
-                .infoText {
-                    font-size: $font-lg;
-                    line-height: 28px;
-                    color: $secondary-400;
-                }
-            }
-        }
-    }
-
-    .contactUsImgWrapper {
-        max-width: 590px;
-        max-height: 480px;
-        width: 100%;
-        height: 100%;
-
-        .contactUsImg {
-            width: 100%;
-            height: 100%;
-        }
-    }
-
-    .contactUsRightSideWrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 50px;
-        align-items: flex-start;
-
-        .contactUsRightSideTitleWrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-
-            .titleWrapper {
-                color: $secondary-700;
-                font-weight: 700;
-                font-size: $font-48;
-                position: relative;
-    
-                .titleObjectWrapper {
-                    height: 100%;
-                    left: 120px;
-                    top: 60%;
-                    transform: translateY(-40%);
-                    position: absolute;
-
-                    @include desktop {
-                        top: 50% !important;
-                        left: 50% !important;
-                        transform: translate(-50%, -50%) !important;
-                    }
-                }
-            }
-
-            .subTitleWrapper {
-                font-size: $font-md;
-                line-height: 22px;
-                color: $secondary-400;
-
-                .subTitleLink {
-                    color: $primary-500;
-                    list-style-type: none;
-                }
-            }
-        }
-
-        .contactUsFormWrapper {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            
-            .contactFormInputWrapper {
-                width: 100%;     
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-                gap: 24px;
-            }
-
-            .contactFormSubmitBtn {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-        }
-
-        .inputFieldWrapper {
-            display: flex;
-            background-color: $secondary-50;
-            border-radius: 16px;
-            gap: 16px;
-            padding: 20px 30px;
-
-            &.textAreaWrapper {
-                width: 100%;
-            }
-
-            .inputField {
-                font-size: $font-lg;
-                color: $secondary-200;
-                font-family: unset;
-                background-color: unset;
-                border: none;
-
-                &.textAreaDesc {
-                    width: 100% !important;
-                }
-
-                &:focus {
-                    outline: none;
-                }
-
-                &::placeholder {
-                    color: $secondary-200;
-                }
-            }
-        }
-    }
+  @include mobile {
+    display: none;
+  }
 }
 
-// Global Presence Card
-.globalPresenceOuterWrapper {
+.hireFloatingChipTop {
+  top: 12%;
+  right: 2%;
+}
+
+.hireFloatingChipBottom {
+  bottom: 10%;
+  left: 2%;
+}
+
+.hireChipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $primary-500;
+  box-shadow: 0 0 0 4px rgba(139, 188, 58, 0.25);
+}
+
+/* =========================================================================
+   CONTACT US SECTION
+   ========================================================================= */
+
+.contactRoot {
+  padding: 104px 32px 36px;
+  background: $base-white;
+
+  @include tablet {
+    padding: 72px 20px 28px;
+  }
+}
+
+.contactInner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 32px;
+  align-items: stretch;
+
+  @include desktop {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.contactLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactEditorialPanel {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 40px;
+  border-radius: 26px;
+  background: linear-gradient(155deg, $secondary-700 0%, $secondary-800 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: $base-white;
+  box-shadow: 0 24px 56px -26px rgba(6, 27, 55, 0.45);
+
+  @include mobile {
+    padding: 32px 24px;
+  }
+}
+
+.contactPanelSvg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+}
+
+.panelContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 18px;
+}
+
+.panelEyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $primary-400;
+}
+
+.panelTitle {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: $base-white;
+  max-width: 340px;
+}
+
+.panelDesc {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: $gray-500;
+  max-width: 380px;
+}
+
+.panelDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panelRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 0.2s ease;
+
+  &:hover .panelRowValue {
+    color: $primary-400;
+  }
+}
+
+.panelRowIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: $primary-400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.panelRowLabel {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $gray-600;
+}
+
+.panelRowValue {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: $base-white;
+  transition: color 0.2s ease;
+}
+
+.panelFootNote {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 12.5px;
+  color: $gray-600;
+}
+
+.contactCardIdx {
+  font-size: 13px;
+  font-weight: 700;
+  color: $primary-700;
+}
+
+.contactCardsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactInfoCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 20px;
+  background: $secondary-50;
+  border: 1px solid rgba(12, 25, 38, 0.07);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 188, 58, 0.45);
+    box-shadow: 0 12px 28px -16px rgba(12, 25, 38, 0.16);
+  }
+}
+
+.contactInfoIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: $base-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -8px rgba(12, 25, 38, 0.16);
+}
+
+.contactInfoLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $secondary-200;
+  margin-bottom: 4px;
+}
+
+.contactInfoValue {
+  font-size: 17px;
+  font-weight: 700;
+  color: $secondary-700;
+}
+
+.contactRight {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px;
+  border-radius: 28px;
+  background: $surface-subtle;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+
+  @include mobile {
+    padding: 28px 20px;
+  }
+}
+
+.contactEyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: $primary-700;
+}
+
+.contactTitle {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: $secondary-700;
+}
+
+.contactSubtitle {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: $secondary-400;
+  margin-bottom: 10px;
+}
+
+.contactEmailLink {
+  color: $primary-700;
+  font-weight: 700;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: $secondary-500;
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 48px;
+  border-radius: 14px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: $primary-500;
+    box-shadow: 0 0 0 4px rgba(139, 188, 58, 0.15);
+  }
+
+  input,
+  textarea {
     width: 100%;
-    max-width: 350px;
-    max-height: 302px;
-    height: 100%;
-    display: flex;
-    position: relative;
-    
-    .globalPresenceCircle {
-        width: 46px;
-        height: 46px;
-        background-color: $primary-500;
-        border-radius: 50%;
-        position: absolute;
-        left: 42px;
-        bottom: -22px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: $secondary-700;
+
+    &::placeholder {
+      color: $gray-600;
     }
+  }
+}
 
-    .globalPresenceInnerWrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        justify-content: center;
-        border-radius: 48px;
-        gap: 10px;
-        width: 100%;
-        padding: 48px 30px;
-        border: 2px solid transparent;
-        z-index: 1;
-        background: linear-gradient(white, white) padding-box, linear-gradient(to bottom, white, #0B2D61) border-box;
-    
-        .globalPresenceTextWrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 24px;
+.textAreaBox {
+  height: auto;
+  align-items: flex-start;
+  padding: 12px 14px;
 
-            .globalPresenceTitle {
-                color: $secondary-750;
-                font-size: $font-24;
-                font-weight: 600;
-                line-height: 34px;
-            }
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.55;
+  }
+}
 
-            .globalPresenceSubtitle {
-                color: $secondary-300;
-                font-size: $font-md;
-                line-height: 22px;
-            }
-        }
-    }
+.submitBtn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 32px;
+  width: fit-content;
+  border-radius: 999px;
+  border: none;
+  background: $primary-500;
+  color: $base-white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -8px rgba(139, 188, 58, 0.52);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    background: $primary-600;
+    transform: translateY(-2px);
+  }
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.formSuccessBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 36px 24px;
+  border-radius: 20px;
+  background: $base-white;
+  border: 1px solid rgba(139, 188, 58, 0.35);
+
+  h3 {
+    font-size: 22px;
+    color: $secondary-700;
+  }
+
+  p {
+    font-size: 14.5px;
+    color: $secondary-400;
+    max-width: 380px;
+  }
+}
+
+.successIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(139, 188, 58, 0.14);
+  color: $primary-600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resetFormBtn {
+  margin-top: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(12, 25, 38, 0.14);
+  background: $base-white;
+  color: $secondary-700;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: $primary-500;
+    background: $primary-50;
+  }
+}
+
+/* =========================================================================
+   GLOBAL PRESENCE CARD
+   ========================================================================= */
+
+.globalCard {
+  position: relative;
+  overflow: hidden;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 32px;
+  border-radius: 26px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 18px 44px -20px rgba(12, 25, 38, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.globalCardAccent {
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, $primary-500, transparent);
+}
+
+.globalCardTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: $secondary-700;
+}
+
+.globalCardSubtitle {
+  font-size: 15px;
+  color: $secondary-400;
+}
+
+.globalCardBadge {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(139, 188, 58, 0.12);
+  color: $primary-700;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }

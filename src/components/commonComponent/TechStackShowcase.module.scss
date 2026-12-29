@@ -1,0 +1,500 @@
+@import "../../app/global.module.scss";
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+/* =========================================================================
+   CONCENTRIC ORBITAL RADAR SHOWCASE
+   ========================================================================= */
+
+.orbitCard {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 24px 32px;
+  border-radius: 32px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(12, 25, 38, 0.07);
+  box-shadow: 0 24px 60px -28px rgba(12, 25, 38, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+
+  @include mobile {
+    padding: 28px 12px 24px;
+    border-radius: 24px;
+  }
+}
+
+.orbitAmbientGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 188, 58, 0.16) 0%,
+    rgba(139, 188, 58, 0.04) 48%,
+    rgba(139, 188, 58, 0) 74%
+  );
+  pointer-events: none;
+}
+
+.orbitStage {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbitRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 25, 38, 0.085);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ringOuterGhost {
+  width: 100%;
+  height: 100%;
+  border-color: rgba(12, 25, 38, 0.05);
+}
+
+.ring3 {
+  width: 90%;
+  height: 90%;
+}
+
+.ring2 {
+  width: 66%;
+  height: 66%;
+}
+
+.ring1 {
+  width: 42%;
+  height: 42%;
+  border-color: rgba(139, 188, 58, 0.28);
+}
+
+.orbitSpinner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.orbitNodeAnchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.orbitCounter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pure CSS GPU rotation + counter-rotation so icons always remain upright */
+.spinFastRight {
+  animation: orbitCW 34s linear infinite;
+}
+.counterFastRight {
+  animation: orbitCCW 34s linear infinite;
+}
+
+.spinMedLeft {
+  animation: orbitCCW 44s linear infinite;
+}
+.counterMedLeft {
+  animation: orbitCW 44s linear infinite;
+}
+
+.spinSlowRight {
+  animation: orbitCW 56s linear infinite;
+}
+.counterSlowRight {
+  animation: orbitCCW 56s linear infinite;
+}
+
+.orbitPaused {
+  animation-play-state: paused !important;
+}
+
+@keyframes orbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.nodeBadge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 14px 32px -10px rgba(12, 25, 38, 0.16),
+    0 2px 6px rgba(12, 25, 38, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    opacity 0.3s ease;
+
+  svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(139, 188, 58, 0.65);
+    box-shadow: 0 18px 36px -10px rgba(139, 188, 58, 0.38),
+      0 0 0 4px rgba(139, 188, 58, 0.14);
+  }
+
+  @include tablet {
+    width: 58px;
+    height: 58px;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  @include mobile {
+    width: 48px;
+    height: 48px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.nodeBadgeActive {
+  border-color: $primary-500;
+  box-shadow: 0 18px 36px -10px rgba(139, 188, 58, 0.48),
+    0 0 0 5px rgba(139, 188, 58, 0.18);
+}
+
+.nodeBadgeDimmed {
+  opacity: 0.28;
+}
+
+/* Center Hub Circle (matches reference soft white disc + green halo) */
+.centerHub {
+  position: relative;
+  z-index: 5;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include tablet {
+    width: 92px;
+    height: 92px;
+  }
+
+  @include mobile {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+.centerHubRing {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(139, 188, 58, 0.24);
+  box-shadow: 0 0 36px rgba(139, 188, 58, 0.22);
+}
+
+.centerHubInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: $base-white;
+  border: 1.5px solid rgba(139, 188, 58, 0.35);
+  box-shadow: 0 18px 40px -14px rgba(12, 25, 38, 0.18),
+    inset 0 2px 6px rgba(139, 188, 58, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.centerLogo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+
+  @include tablet {
+    width: 38px;
+    height: 38px;
+  }
+
+  @include mobile {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Bottom Live Info Pill */
+.activeInfoSlot {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activeInfoPill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: $secondary-700;
+  color: $base-white;
+  font-size: 13.5px;
+  box-shadow: 0 10px 24px -10px rgba(12, 25, 38, 0.4);
+}
+
+.activeInfoDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.activeInfoName {
+  font-weight: 700;
+}
+
+.activeInfoSep {
+  color: $gray-600;
+}
+
+.activeInfoNote {
+  color: $gray-500;
+}
+
+.hintPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(139, 188, 58, 0.1);
+  border: 1px solid rgba(139, 188, 58, 0.22);
+  color: $secondary-400;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hintDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $primary-500;
+  box-shadow: 0 0 0 3px rgba(139, 188, 58, 0.22);
+}
+
+/* =========================================================================
+   FILTER TABS + INTERACTIVE SPOTLIGHT GRID (full mode on /services)
+   ========================================================================= */
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 8px 24px -14px rgba(12, 25, 38, 0.12);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+
+  @include tablet {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: 16px;
+    padding: 6px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.filterTab {
+  position: relative;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: $secondary-400;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $secondary-700;
+  }
+
+  @include tablet {
+    padding: 9px 15px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+}
+
+.filterTabActive {
+  color: $base-white;
+
+  &:hover {
+    color: $base-white;
+  }
+}
+
+.filterPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: $secondary-700;
+  z-index: 0;
+}
+
+.filterText {
+  position: relative;
+  z-index: 1;
+}
+
+.techGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+
+  @include large-desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.techCard {
+  border-radius: 22px;
+  background: $base-white;
+  border: 1px solid rgba(12, 25, 38, 0.08);
+  box-shadow: 0 12px 30px -20px rgba(12, 25, 38, 0.14);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(139, 188, 58, 0.55);
+    box-shadow: 0 22px 46px -20px rgba(12, 25, 38, 0.22);
+  }
+}
+
+.techCardInner {
+  position: relative;
+  z-index: 1;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.techCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.techIconSquare {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: $surface-subtle;
+  border: 1px solid rgba(12, 25, 38, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.techCatTag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: $primary-700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(139, 188, 58, 0.12);
+}
+
+.techName {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: $secondary-700;
+}
+
+.techNote {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: $secondary-400;
+}

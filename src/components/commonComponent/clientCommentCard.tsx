@@ -1,48 +1,57 @@
-import React from 'react'
-import styles from "./commonComponent.module.scss"
-import { clientCommentCardItem } from '../helper/utils'
-import Image from 'next/image';
+"use client";
 
-interface ICliedCommentCardItemProps {
-    item: { 
-        name: string;
-        comment: string;
-    },
-    borderPosition?: string,
+import React from "react";
+import styles from "./commonComponent.module.scss";
+import { StarIcon } from "./icons";
+
+interface IClientCommentCardProps {
+  item: {
+    name: string;
+    role?: string;
+    company?: string;
+    comment: string;
+  };
+  borderPosition?: string;
 }
 
-const ClientCommentCard = (props: ICliedCommentCardItemProps) => {
-    const { item, borderPosition } = props;
+const ClientCommentCard = ({ item }: IClientCommentCardProps) => {
+  const initials = item.name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
-    <div className={styles.commentOuterWrapper}>        
-        <div 
-            className={styles.commentCardWrapper}
-            style={{
-                background: `linear-gradient(white, white) padding-box, linear-gradient(to ${borderPosition || "left"}, white, #8BBC3A) border-box`,
-            }}
-        >
-            <div className={styles.commentTopImage}>
-                <Image
-                    width={40}
-                    height={40}
-                    alt='project-image'
-                    src={`/assets/images/comment.svg`}
-                />
-            </div>
-            <p className={styles.commentCardComment}>{item.comment}</p>
-            <p className={styles.commentCardName}>{item.name}</p>
-            <div className={styles.commentBottomImage}>
-                <Image
-                    width={40}
-                    height={40}
-                    alt='project-image'
-                    src={`/assets/images/comment.svg`}
-                    className={styles.industriesCardImg}
-                />
-            </div>
+    <article className={styles.testimonialCard}>
+      <div className={styles.testimonialTop}>
+        <div className={styles.starRow} aria-label="5 out of 5 stars">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <StarIcon key={i} size={15} />
+          ))}
         </div>
-    </div>
-  )
-}
+        <span className={styles.quoteGlyph} aria-hidden="true">
+          &ldquo;
+        </span>
+      </div>
 
-export default ClientCommentCard
+      <p className={styles.testimonialText}>{item.comment}</p>
+
+      <div className={styles.testimonialAuthor}>
+        <div className={styles.authorAvatar} aria-hidden="true">
+          {initials}
+        </div>
+        <div>
+          <p className={styles.authorName}>{item.name}</p>
+          {(item.role || item.company) && (
+            <p className={styles.authorRole}>
+              {[item.role, item.company].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+};
+
+export default ClientCommentCard;

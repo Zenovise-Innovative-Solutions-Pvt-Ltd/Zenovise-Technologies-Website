@@ -1,85 +1,63 @@
-import React from 'react'
-import HeroSection from '../HeroSection'
-import Footer from '../footer/footer'
-import styles from './services.module.scss'
-import ServiceInfoCard from '../commonComponent/serviceInfoCard'
-import { servicesCardItem } from '../helper/utils'
-import SectionLayout from '../commonComponent/sectionLayout'
-import CommentCarouselComponent from '../commonComponent/commentsCarouselComponent'
-import Image from 'next/image'
+import React from "react";
+import HeroSection from "../HeroSection";
+import Footer from "../footer/footer";
+import styles from "./services.module.scss";
+import ServiceInfoCard from "../commonComponent/serviceInfoCard";
+import { servicesCardItem } from "../helper/utils";
+import SectionLayout from "../commonComponent/sectionLayout";
+import CommentCarouselComponent from "../commonComponent/commentsCarouselComponent";
+import HireDeveloperSection from "../commonComponent/hireDeveloperSection";
+import ContactUsSection from "../commonComponent/contactUsSection";
+import TechStackShowcase from "../commonComponent/TechStackShowcase";
 
 const Services = () => {
   return (
-    <>
-      <HeroSection 
-        title={"Get our best design and development services to accelerate your business growth"}
-        subTitle={"We are a web and mobile app development company focused on building quality software products. Our dedicated development teams are experts in numerous technology stacks. We offer end-to-end application development services which include designing, prototyping, building, and migrating to new web architecture. Our web design and development experts are tech-savvy enthusiasts who focus on creating custom web apps. We build apps that are secure, scalable, and responsive."}
+    <main>
+      <HeroSection
+        title="Design & Engineering Services Built to Accelerate Growth"
+        subTitle="We offer end-to-end application development services including strategy, prototyping, design systems, full-stack engineering, and migration to modern cloud architectures. Secure, scalable, and responsive by default."
         hideInfoCard
       />
       <SectionLayout
-        title='Get High-End Custom IT Solutions'
-        subTitle='We specializes in tailor-made technology solutions for startups, small and medium businesses, and enterprises to achieve operational excellence.'
-        buttonText='Read More'
-        backgroundColor='#fff'
-        titleBgWidth={300}
-        titleBgPosition={{
-          right: "20px",
-          top: "60%",
-          transform: "translateY(-40%)"
-        }}
+        eyebrow="Capabilities"
+        title="Get High-End Custom IT Solutions"
+        subTitle="We specialize in tailor-made technology solutions for startups, small and medium businesses, and enterprises to achieve operational excellence."
+        backgroundColor="#FFFFFF"
         mainContent={
-          <div className={styles.sectionCardWrapper}>
+          <div className={styles.servicesGrid}>
             {servicesCardItem.map((item, index) => (
               <ServiceInfoCard
+                key={item.title}
                 index={index}
                 title={item.title}
                 description={item.description}
                 color={item.color}
+                tag={item.tag}
+                href="/contact-us"
               />
             ))}
           </div>
         }
       />
       <SectionLayout
-        title='Our Technology Stack'
-        subTitle='Selecting the right tech stack is a real challenge but our team of professional web developers will help you choose the right tools for delivering a top-notch web application with all the functionality you need.'
-        backgroundColor='#F9FAFB'
-        titleBgWidth={300}
-        titleBgPosition={{
-          right: "70px",
-          top: "60%",
-          transform: "translateY(-40%)"
-        }}
-        mainContent={
-          <div className={`${styles.sectionCardWrapper} ${styles.onlyImage}`}>
-            <Image
-              className={styles.mainImage}
-              src="/assets/images/technology-stack.svg"
-              alt="technology-stack"
-              width={140}
-              height={43}
-            />
-          </div>
-        }
+        eyebrow="Modern Tooling"
+        title="Our Technology Stack"
+        subTitle="Selecting the right tech stack matters. Explore the frameworks, platforms, and cloud tools our engineers use to ship fast, maintainable products."
+        backgroundColor="#F7F9FC"
+        mainContent={<TechStackShowcase />}
       />
       <SectionLayout
-        title='Our Clients Say'
-        subTitle='Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eureh lit anim id est laborum.'
-        titleBgWidth={222}
-        titleBgPosition={{
-          left: "25%",
-          top: "60%",
-          transform: "translateY(-40%)"
-        }}
-        mainContent={
-          <div className={styles.processCardWrapper}>
-            <CommentCarouselComponent />
-          </div>
-        }
+        eyebrow="Testimonials"
+        title="What Our Clients Say"
+        subTitle="Hear directly from the teams and founders we partner with across the globe."
+        backgroundColor="#FFFFFF"
+        mainContent={<CommentCarouselComponent />}
       />
+      <HireDeveloperSection />
+      <ContactUsSection />
       <Footer />
-    </>
-  )
-}
+    </main>
+  );
+};
 
-export default Services
+export default Services;

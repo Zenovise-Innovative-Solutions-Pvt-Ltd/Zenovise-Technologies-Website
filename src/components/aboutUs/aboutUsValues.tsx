@@ -1,61 +1,71 @@
-import React from 'react'
-import styles from './aboutUs.module.scss'
-import { aboutUsValuesItem, valuesCardList } from '../helper/utils'
-import Image from 'next/image'
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { motion } from "motion/react";
+import styles from "./aboutUs.module.scss";
+import { aboutUsValuesItem } from "../helper/utils";
+import { EASE_SIGNATURE } from "../motion/MotionPrimitives";
+
+const CORE_PILLARS = [
+  "Attitude",
+  "Transparency",
+  "Excellence",
+  "Professionalism",
+  "Integrity",
+];
 
 const AboutUsValues = () => {
   return (
-    <div className={styles.aboutValuesMainWrapper}>
-        {aboutUsValuesItem.map((value, index) => (
-            <div 
-                key={index} 
-                className={styles.aboutValuesWrapper}
-                style={{
-                    flexDirection: value.position === "right" ? "row-reverse" : "row",
-                }}
-            >
-                <div className={styles.aboutValuesImageWrapper}>
-                    <Image
-                        width={100}
-                        height={100}
-                        src={`/assets/images/${value.imgName}.svg`}
-                        alt={value.imgName}
-                    />
-                </div>
-                <div 
-                    className={styles.aboutValuesContentBox}
-                    style={{
-                        background: `linear-gradient(white, white) padding-box, linear-gradient(to ${value.position}, white, #8BBC3A) border-box`,
-                    }}
-                >
-                    <p className={styles.title}>{value.title}</p>
-                    <p className={styles.description}>{value.description}</p>
-                    {value.title === "Core Values" 
-                        ? <div className={styles.coreValuesInnerContent}>
-                            <div className={styles.coreValuesContent}>
-                                <p>Attitude</p>
-                                <p>Transparency</p>
-                                <p>Excellence</p>
-                            </div>
-                            <div className={styles.coreValuesContent}>
-                                <p>Professionalism</p>
-                                <p>Integrity</p>
-                            </div>
-                        </div>
-                        : null
-                    }
-                </div>
-                <div 
-                    className={styles.bgBox}
-                    style={{
-                        left: value.position === "left" ? "40px" : undefined,
-                        right: value.position === "right" ? "40px" : undefined
-                    }}
-                ></div>
+    <div className={styles.valuesStack}>
+      {aboutUsValuesItem.map((value, index) => {
+        const isReversed = value.position === "right";
+        return (
+          <motion.article
+            key={value.title}
+            initial={{ opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.65,
+              delay: index * 0.08,
+              ease: EASE_SIGNATURE,
+            }}
+            className={`${styles.valueRow} ${
+              isReversed ? styles.valueRowReversed : ""
+            }`}
+          >
+            <div className={styles.valueImageBox}>
+              <Image
+                width={200}
+                height={180}
+                src={`/assets/images/${value.imgName}.svg`}
+                alt={value.title}
+              />
             </div>
-        ))}
-    </div>
-  )
-}
 
-export default AboutUsValues
+            <div className={styles.valueContent}>
+              <span className={styles.valueIndex}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className={styles.valueTitle}>{value.title}</h3>
+              <p className={styles.valueDesc}>{value.description}</p>
+
+              {value.title === "Core Values" && (
+                <div className={styles.pillarTags}>
+                  {CORE_PILLARS.map((pillar) => (
+                    <span key={pillar} className={styles.pillarTag}>
+                      {pillar}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </motion.article>
+        );
+      })}
+    </div>
+  );
+};
+
+export default AboutUsValues;
